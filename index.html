@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#153b59">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<meta name="theme-color" content="#102a43">
+<title>Meu Controle de Ações · Online</title>
+<style>
+:root{
+ --navy:#102a43;--navy2:#163b58;--ink:#183247;--muted:#708397;--line:#e4ebf1;
+ --bg:#f4f7fa;--white:#fff;--green:#14936f;--green2:#0d7658;--mint:#e9f7f2;
+ --gold:#d4a85b;--gold-bg:#fff8e9;--blue:#4387ba;--blue-bg:#edf5fb;
+ --red:#c4535b;--red-bg:#fff0f1;--shadow:0 14px 38px rgba(17,42,67,.08);
+ --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh}
+.topbar{background:linear-gradient(112deg,#0d263d 0%,#173e5a 60%,#1a5660 100%);color:#fff;padding:24px max(22px,calc((100vw - 1320px)/2));position:relative;overflow:hidden}
+.topbar:after{content:"";position:absolute;right:-70px;top:-180px;width:430px;height:430px;border:1px solid rgba(255,255,255,.1);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.025),0 0 0 85px rgba(255,255,255,.02)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#2ab28b,#16795f);display:grid;place-items:center;box-shadow:0 8px 22px rgba(13,147,111,.24);border:1px solid rgba(255,255,255,.16)}
+.brand-mark svg{width:25px;height:25px}
+.brand h1{margin:0;font-size:20px;font-weight:750;letter-spacing:-.4px}
+.brand p{margin:4px 0 0;color:#b5c9d6;font-size:12px;letter-spacing:.2px}
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:12px;transition:.18s ease;box-shadow:0 2px 5px rgba(16,42,67,.04)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(16,42,67,.1)}
+.btn svg{width:16px;height:16px}
+.btn-dark{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.btn-dark:hover{background:rgba(255,255,255,.18)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green2)}
+.btn-soft{background:var(--mint);border-color:#cceadd;color:var(--green2)}
+.btn-danger{background:var(--red-bg);border-color:#f2d5d8;color:var(--red)}
+.btn-small{padding:7px 9px;font-size:11px}
+.page-wrap{max-width:1320px;margin:0 auto;padding:0 22px 50px}
+.subbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0 18px}
+.navtabs{display:flex;gap:6px;background:#eaf0f5;padding:5px;border-radius:13px}
+.navtab{border:0;background:transparent;color:#60768a;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.navtab svg{width:15px;height:15px}
+.navtab.active{background:#fff;color:var(--navy);box-shadow:0 3px 10px rgba(16,42,67,.08)}
+.statusline{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:7px}
+.backup-notice{max-width:1320px;margin:14px auto 0;padding:13px 16px;border:1px solid #cfe9dc;background:#f0faf5;border-radius:14px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 16px rgba(20,48,73,.035)}
+.backup-notice .backup-copy{flex:1;min-width:0}.backup-notice strong{display:block;color:#176b50;font-size:12px}.backup-notice p{margin:4px 0 0;color:#607b70;font-size:10px;line-height:1.5}.backup-notice .backup-link{white-space:nowrap;text-decoration:none}.backup-notice .backup-close{border:0;background:transparent;color:#6c8578;font-size:18px;padding:4px 8px;border-radius:8px}
+.backup-notice .backup-close:hover{background:#e1f3e9}
+@media(max-width:620px){.backup-notice{margin:12px 13px 0;align-items:flex-start;flex-wrap:wrap}.backup-notice .backup-link{width:100%}}
+.statusdot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #e0f4ec}
+.view{display:none;animation:fade .2s ease}.view.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 18px}
+.heading-row h2{margin:0;font-size:22px;letter-spacing:-.55px;color:var(--navy)}
+.heading-row p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.35px;font-weight:800;font-size:9px;color:var(--green);margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:15px}
+.kpi{background:#fff;border:1px solid #e8eef3;border-radius:var(--radius);padding:17px 18px;box-shadow:0 5px 16px rgba(20,48,73,.035);position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;right:-23px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--kpi-pale,#eff7f4)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.kpi-label{color:var(--muted);font-size:11px;font-weight:650}
+.kpi-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--kpi-pale,#eff7f4);color:var(--kpi-color,var(--green))}
+.kpi-icon svg{width:17px;height:17px}
+.kpi-value{font-size:25px;font-weight:800;letter-spacing:-.7px;color:var(--navy);margin-top:12px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.kpi-note{font-size:10px;color:#94a3b1;margin-top:4px;position:relative;z-index:1}
+.grid2{display:grid;grid-template-columns:1.25fr .95fr;gap:15px;margin-bottom:15px}
+.grid2.equal{grid-template-columns:1fr 1fr}
+.card{background:#fff;border:1px solid #e6edf2;border-radius:var(--radius);box-shadow:0 5px 16px rgba(20,48,73,.035);padding:18px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.card-title{margin:0;font-size:13px;font-weight:760;color:var(--navy);letter-spacing:-.1px}
+.card-sub{margin:4px 0 0;font-size:10px;color:#8a9aaa;line-height:1.45}
+.tag{font-size:9px;font-weight:750;border-radius:20px;padding:5px 8px;white-space:nowrap;background:var(--mint);color:var(--green2);border:1px solid #d7eee5}
+.chartbox{min-height:215px}
+.chartsvg{width:100%;height:auto;display:block;overflow:visible}
+.donut-area{display:flex;align-items:center;gap:22px;min-height:202px;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:26px;background:white;border-radius:50%;box-shadow:inset 0 0 0 1px #eef2f5}
+.donut-center{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none}
+.donut-center strong{font-size:23px;letter-spacing:-.7px;color:var(--navy)}
+.donut-center span{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#91a0ae;margin-top:1px}
+.legend{display:grid;gap:9px;flex:1;min-width:160px}
+.legend-row{display:grid;grid-template-columns:9px 1fr auto;gap:8px;align-items:center;font-size:10px}
+.legend-swatch{width:8px;height:8px;border-radius:3px}
+.legend-name{color:#62778a;font-weight:600}
+.legend-val{font-weight:750;color:var(--navy);font-variant-numeric:tabular-nums}
+.barlist{display:grid;gap:11px;padding-top:2px}
+.barline{display:grid;grid-template-columns:65px 1fr 55px;gap:10px;align-items:center;font-size:10px}
+.barname{font-weight:750;color:#526b80}
+.bartrack{height:8px;background:#edf2f5;border-radius:10px;overflow:hidden}
+.barfill{height:100%;border-radius:10px;background:linear-gradient(90deg,#1a9a75,#5fc3a0)}
+.barvalue{text-align:right;font-weight:750;color:var(--navy);font-variant-numeric:tabular-nums}
+.table-card{padding:0;overflow:hidden}
+.table-head{padding:17px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+th{font-size:9px;text-transform:uppercase;letter-spacing:.65px;color:#8a9bab;background:#f7f9fb;padding:11px 13px;text-align:left;border-top:1px solid #edf1f4;border-bottom:1px solid #e8edf2;font-weight:800}
+td{padding:12px 13px;border-bottom:1px solid #edf1f4;font-size:11px;color:#465e72}
+tbody tr:hover td{background:#fbfdfd}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td strong{color:var(--navy)}
+.ticker-chip{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--navy)}
+.ticker-dot{width:7px;height:7px;border-radius:3px;background:var(--green)}
+.pct{color:var(--green2);font-weight:750}
+.sector-select{border:1px solid #e7edf1;background:#fff;border-radius:7px;padding:5px 7px;color:#60768a;font-size:10px}
+.empty{padding:28px;text-align:center;color:#98a7b4;font-size:12px}
+.form-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);gap:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:10px;color:#63798c;font-weight:750}
+.field input,.field select,.filter-select{width:100%;border:1px solid #dfe7ed;border-radius:10px;padding:11px 12px;background:#fff;color:var(--navy);outline:none;font-size:12px;transition:.18s}
+.field input:focus,.field select:focus,.filter-select:focus{border-color:#6cb89e;box-shadow:0 0 0 3px #e5f5ee}
+.field small{font-size:9px;color:#92a0ad;line-height:1.4}
+.form-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.calc-preview{margin-top:14px;padding:12px 13px;border-radius:11px;background:linear-gradient(100deg,#eef8f3,#f5faf8);border:1px solid #d9efe4;color:#527766;font-size:11px;line-height:1.6}
+.calc-preview strong{color:var(--green2)}
+.note{font-size:10px;color:#7e91a0;line-height:1.55;margin-top:12px}
+.side-panel{background:linear-gradient(145deg,#112e48,#1a4b5a);color:#fff;border-radius:var(--radius);padding:19px;position:relative;overflow:hidden;min-height:250px}
+.side-panel:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-90px;bottom:-130px;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
+.side-panel h3{margin:0;font-size:15px;position:relative;z-index:1}
+.side-panel p{color:#bdd0da;font-size:10px;line-height:1.6;position:relative;z-index:1}
+.side-steps{display:grid;gap:12px;margin-top:18px;position:relative;z-index:1}
+.side-step{display:flex;align-items:flex-start;gap:10px}
+.step-num{width:22px;height:22px;border-radius:8px;background:rgba(80,194,151,.18);border:1px solid rgba(105,220,174,.3);display:grid;place-items:center;color:#8be0bd;font-size:10px;font-weight:800;flex:none}
+.side-step strong{display:block;font-size:10px;color:#fff;margin-bottom:2px}
+.side-step span{font-size:9px;color:#b8cbd5;line-height:1.4}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-select{width:auto;min-width:125px;padding:9px 10px;font-size:10px}
+.report-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:14px;background:linear-gradient(100deg,#edf8f3,#f5faf8);border:1px solid #d8eee4;margin-bottom:14px}
+.report-banner strong{display:block;color:var(--navy);font-size:13px}
+.report-banner span{display:block;color:#789185;font-size:10px;margin-top:4px}
+.report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.report-kpi{background:#f8fafb;border:1px solid #eaf0f3;padding:13px;border-radius:12px}
+.report-kpi span{font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#8898a7;font-weight:800}
+.report-kpi strong{display:block;font-size:17px;color:var(--navy);margin-top:7px;font-variant-numeric:tabular-nums}
+.footnote{font-size:10px;color:#8394a3;line-height:1.55;margin-top:13px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,28,44,.58);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;width:min(920px,100%);max-height:92vh;overflow:auto;border-radius:20px;box-shadow:0 28px 80px rgba(0,0,0,.22)}
+.modal-head{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-head h3{margin:0;color:var(--navy);font-size:16px}
+.modal-head p{margin:5px 0 0;color:#8697a5;font-size:10px}
+.close-btn{border:0;background:#f0f4f6;width:32px;height:32px;border-radius:9px;color:#62768a}
+.modal-body{padding:19px 22px 22px}
+.upload-zone{border:1.5px dashed #bfd2dc;border-radius:15px;background:#f8fbfc;padding:24px;text-align:center}
+.upload-zone svg{width:30px;height:30px;color:var(--green);margin-bottom:8px}
+.upload-zone strong{display:block;color:var(--navy);font-size:12px}
+.upload-zone span{display:block;color:#8799a8;font-size:10px;margin:5px 0 13px}
+.import-message{margin:13px 0;padding:11px 13px;border-radius:10px;background:var(--blue-bg);color:#527b99;font-size:10px;line-height:1.5}
+.import-message.warn{background:var(--gold-bg);color:#8c6a2d}
+.import-message.good{background:var(--mint);color:#397a62}
+.import-table{max-height:320px;overflow:auto;border:1px solid #e7edf2;border-radius:12px;margin-top:13px}
+.import-table table{min-width:700px}
+.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#122f48;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);font-size:11px;z-index:90;transition:.25s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{padding:18px 0 0;text-align:center;color:#9aa8b4;font-size:9px}
+.hidden{display:none!important}
+.pill{font-size:9px;font-weight:800;border-radius:20px;padding:4px 7px}
+.pill.buy{background:#e6f6ef;color:#1a8b68}
+.pill.sell{background:#fff0f0;color:#c05b61}
+.icon-inline{width:15px;height:15px;vertical-align:middle}
+@media(max-width:950px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid2.equal{grid-template-columns:1fr}.form-layout{grid-template-columns:1fr}.side-panel{min-height:220px}}
+@media(max-width:620px){.topbar{padding:18px 15px}.top-inner{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.page-wrap{padding:0 13px 35px}.subbar{align-items:flex-start;flex-direction:column}.navtabs{width:100%;overflow:auto}.navtab{flex:1;justify-content:center;padding:9px 8px;font-size:10px;white-space:nowrap}.heading-row{align-items:flex-start;flex-direction:column}.heading-row h2{font-size:19px}.kpis{gap:9px}.kpi{padding:13px}.kpi-value{font-size:21px}.form-grid{grid-template-columns:1fr}.report-kpis{grid-template-columns:1fr}.report-banner{align-items:flex-start;flex-direction:column}.donut-area{justify-content:center}.card{padding:14px}.table-head{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.auth-overlay{position:fixed;inset:0;z-index:120;background:linear-gradient(130deg,rgba(10,35,54,.97),rgba(19,73,78,.96));display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-overlay.hidden{display:none!important}.auth-card{background:#fff;width:min(500px,100%);border-radius:24px;padding:32px;box-shadow:0 30px 100px rgba(0,0,0,.28);text-align:left}
+.auth-logo{margin-bottom:20px}.auth-card h2{font-size:26px;line-height:1.18;letter-spacing:-.8px;color:var(--navy);margin:0 0 10px}.auth-lead{font-size:13px;color:#718596;line-height:1.6;margin:0 0 20px}.auth-main-button{width:100%;justify-content:center;padding:13px 16px;font-size:13px}.auth-error{color:#b84952;background:#fff1f2;border-radius:10px;padding:0;margin-top:10px;font-size:11px;line-height:1.5}.auth-error:not(:empty){padding:10px 12px}.auth-foot{margin-top:20px;padding-top:15px;border-top:1px solid #edf1f4;color:#8797a5;font-size:10px;display:flex;gap:8px;align-items:center;line-height:1.45}.lock-dot{width:7px;height:7px;background:#16936f;border-radius:50%;flex:none}.setup-panel{margin-top:18px;padding:16px;border:1px solid #dcebe4;background:#f4faf7;border-radius:14px}.setup-title{color:#175d49;font-size:13px;font-weight:800}.setup-panel p{color:#6d857a;font-size:10px;line-height:1.55}.setup-panel input{width:100%;font-size:11px;margin:8px 0 12px}.setup-panel .btn{width:100%;margin-top:8px}.seed-preview{font-size:11px;color:#226d53;font-weight:700;min-height:18px}
+.sync-conflict-panel{margin:-3px 0 14px 0;padding:12px 14px;border-radius:12px;border:1px solid #f0d9a8;background:#fff9eb;color:#765b24;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:11px}.sync-conflict-panel p{margin:4px 0 0;color:#8f7950;font-size:10px}.sync-conflict-actions{display:flex;gap:8px;flex-wrap:wrap}.sync-conflict-panel.hidden{display:none!important}.statusline .btn{margin-left:6px}
+.calendar-note{border:1px solid #d8eee4;background:#f1faf5;color:#507a68;padding:13px 15px;border-radius:13px;font-size:11px;line-height:1.55;margin-bottom:15px}.calendar-note strong{color:#17664e}
+.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:16px}.month-card{background:#fff;border:1px solid #e6edf2;border-radius:15px;padding:13px;min-height:112px;box-shadow:0 4px 14px rgba(20,48,73,.03)}.month-name{font-size:11px;font-weight:850;color:var(--navy);margin-bottom:9px}.month-tickers{display:flex;flex-wrap:wrap;gap:5px}.month-ticker{font-size:9px;font-weight:800;padding:5px 7px;border-radius:7px;background:#e8f6f0;color:#166a51}.month-empty{color:#a0acb7;font-size:10px}.calendar-editor-card{margin-top:0}.calendar-editor{display:grid;gap:13px}.calendar-edit-row{display:grid;grid-template-columns:70px repeat(12,minmax(34px,1fr));gap:5px;align-items:center}.calendar-edit-ticker{font-weight:850;color:var(--navy);font-size:10px}.month-toggle{display:flex;justify-content:center;align-items:center;min-height:32px;border:1px solid #e3ebef;border-radius:8px;background:#fff;color:#8293a0;font-size:9px;font-weight:800;cursor:pointer;user-select:none}.month-toggle input{position:absolute;opacity:0;pointer-events:none}.month-toggle:has(input:checked){background:#e3f5ed;color:#14724f;border-color:#bde6d4}.month-toggle input:focus-visible+span{outline:2px solid #15916d}.calendar-header{display:grid;grid-template-columns:70px repeat(12,minmax(34px,1fr));gap:5px;margin-bottom:2px;color:#8999a7;font-size:8px;font-weight:800;text-align:center}.calendar-header span:first-child{text-align:left}.sync-conflict{display:flex;align-items:center;gap:8px;color:#946d2a;background:#fff8e9;border:1px solid #f0dfb6;padding:8px 10px;border-radius:9px;font-size:10px}.cloud-user{font-size:10px;color:#d2e5ed}.donut-area{justify-content:center}.donut{width:195px;height:195px;overflow:visible}.donut:after{inset:49px}.donut-center{z-index:3}.donut-label{font-size:8px;font-weight:850;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.15);stroke-width:1.5px;stroke-linejoin:round;pointer-events:none}.donut-label tspan+ tspan{font-size:7px;font-weight:750}.legend{display:none!important}
+@media(max-width:950px){.calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.calendar-edit-row,.calendar-header{min-width:650px}.calendar-editor{overflow:auto;padding-bottom:8px}}
+@media(max-width:620px){.sync-conflict-panel{align-items:flex-start;flex-direction:column}.auth-card{padding:24px 20px}.auth-card h2{font-size:22px}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-editor-card{overflow:hidden}.calendar-edit-row,.calendar-header{min-width:690px}.top-actions{gap:6px}.top-actions .btn{font-size:10px;padding:8px 9px}}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <div class="top-inner">
+  <div class="brand">
+   <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6M4 18h16"/><path d="m7 14 4-4 3 2 5-6"/><path d="M16 6h3v3"/></svg></div>
+   <div><h1>Meu Controle de Ações</h1><p>Acumulação de papéis · preço médio · organização para o IRPF</p></div>
+  </div>
+  <div class="top-actions">
+   <button class="btn btn-dark" id="backupBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>Baixar backup</button>
+   <button class="btn btn-dark" id="restoreBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5"/><path d="M5 17v3h14v-3"/></svg>Restaurar backup</button>
+   <button class="btn btn-primary" id="microsoftLogin">Entrar com Microsoft</button>
+   <button class="btn btn-dark hidden" id="microsoftLogout">Sair</button>
+   <input type="file" id="backupFile" accept=".json,application/json" class="hidden">
+  </div>
+ </div>
+</header>
+<div class="backup-notice hidden" id="backupNotice" aria-live="polite">
+ <div class="backup-copy"><strong id="backupNoticeTitle">Backup pronto</strong><p id="backupNoticeText">Clique no botão de download para salvar uma cópia no computador.</p></div>
+ <a id="backupFallbackLink" class="btn btn-primary backup-link" href="#" download="backup_controle_acoes.json">Baixar arquivo JSON</a>
+ <button class="backup-close" id="backupNoticeClose" type="button" aria-label="Ocultar aviso">×</button>
+</div>
+<main class="page-wrap">
+ <div class="subbar">
+  <nav class="navtabs" aria-label="Navegação principal">
+   <button class="navtab active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Painel</button>
+   <button class="navtab" data-view="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>Lançamentos</button>
+   <button class="navtab" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Relatórios IRPF</button>
+   <button class="navtab" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h2M14 13h2M8 17h2"/></svg>Dividendos</button>
+  </nav>
+  <div class="statusline"><span class="statusdot"></span><span id="saveStatus">Aguardando conexão segura com o OneDrive</span><button type="button" class="btn btn-small hidden" id="retrySyncBtn">Tentar sincronizar</button></div>
+  <div class="sync-conflict-panel hidden" id="syncConflictPanel" role="alert">
+   <div><strong>Esta carteira também foi alterada em outro dispositivo.</strong><p>Para evitar perda de dados, escolha qual versão manter.</p></div>
+   <div class="sync-conflict-actions"><button class="btn btn-small" id="reloadCloudBtn">Usar versão do OneDrive</button><button class="btn btn-small btn-primary" id="keepLocalBtn">Manter minhas alterações</button></div>
+  </div>
+ </div>
+
+ <section class="view active" id="view-dashboard">
+  <div class="heading-row">
+   <div><div class="eyebrow">Visão geral da carteira</div><h2>Seu patrimônio em ações</h2><p>Acompanhe primeiro o que mais importa: quantas ações você está acumulando.</p></div>
+   <button class="btn btn-primary" id="quickBuy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Registrar operação</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card">
+    <div class="card-head"><div><h3 class="card-title">Evolução da quantidade</h3><p class="card-sub">Total de ações em carteira por ano, independentemente do dinheiro investido.</p></div><span class="tag">Foco em acumulação</span></div>
+    <div class="chartbox" id="evolutionChart"></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><h3 class="card-title">Distribuição por ativo</h3><p class="card-sub">Participação de cada ticker na quantidade total de ações.</p></div></div>
+    <div class="chartbox" id="tickerDonut"></div>
+   </div>
+  </div>
+  <div class="grid2 equal">
+   <div class="card">
+    <div class="card-head"><div><h3 class="card-title">Quantidade por empresa</h3><p class="card-sub">Comparação direta do número de papéis.</p></div></div>
+    <div class="chartbox" id="tickerBars"></div>
+   </div>
+   <div class="card">
+    <div class="card-head"><div><h3 class="card-title">Distribuição por setor</h3><p class="card-sub">Setores classificados pela quantidade de ações.</p></div></div>
+    <div class="chartbox" id="sectorDonut"></div>
+   </div>
+  </div>
+  <div class="card table-card">
+   <div class="table-head"><div><h3 class="card-title">Posição atual por ativo</h3><p class="card-sub">Preço médio acumulado e custo histórico de aquisição.</p></div><span class="tag">Atualizado automaticamente</span></div>
+   <div class="table-wrap"><table><thead><tr><th>Ativo</th><th>Setor</th><th class="num">Quantidade</th><th class="num">Preço médio</th><th class="num">Custo de aquisição</th><th class="num">% das ações</th></tr></thead><tbody id="portfolioBody"></tbody><tfoot id="portfolioFoot"></tfoot></table></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-transactions">
+  <div class="heading-row">
+   <div><div class="eyebrow">Movimentações</div><h2>Registre suas operações</h2><p>Faça manualmente ou importe a nota de corretagem em PDF. Tudo alimenta o mesmo histórico.</p></div>
+   <button class="btn btn-soft" id="openPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Importar nota PDF</button>
+  </div>
+  <div class="form-layout">
+   <div class="card">
+    <div class="card-head"><div><h3 class="card-title" id="formTitle">Novo lançamento manual</h3><p class="card-sub">Informe data, ativo, quantidade, preço por ação e despesas da operação.</p></div><span class="tag">Entrada simples</span></div>
+    <form id="tradeForm">
+     <div class="form-grid">
+      <div class="field"><label for="tradeDate">Data do pregão / compra</label><input id="tradeDate" type="date" required></div>
+      <div class="field"><label for="tradeSide">Tipo de operação</label><select id="tradeSide"><option value="buy">Compra</option><option value="sell">Venda</option></select></div>
+      <div class="field"><label for="ticker">Ticker</label><input id="ticker" list="tickerList" placeholder="Ex.: BBAS3" maxlength="12" required autocomplete="off"><datalist id="tickerList"></datalist></div>
+      <div class="field"><label for="quantity">Quantidade</label><input id="quantity" type="number" min="1" step="1" placeholder="Ex.: 10" required></div>
+      <div class="field"><label for="unitPrice">Preço por ação (R$)</label><input id="unitPrice" inputmode="decimal" placeholder="Ex.: 18,50" required></div>
+      <div class="field"><label for="fees">Taxas e despesas (R$)</label><input id="fees" inputmode="decimal" placeholder="Ex.: 0,05" value="0"></div>
+     </div>
+     <div class="calc-preview" id="calcPreview">Preencha quantidade e preço para visualizar o custo total da operação.</div>
+     <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveTrade">Salvar operação</button><button class="btn" type="button" id="cancelEdit" hidden>Cancelar edição</button></div>
+     <p class="note">Nas compras, as despesas de aquisição são somadas ao custo. Nas vendas, a quantidade é baixada pelo preço médio vigente; as despesas da venda ficam registradas separadamente. Vendas acima da posição disponível não são permitidas.</p>
+    </form>
+   </div>
+   <aside class="side-panel">
+    <div class="eyebrow" style="color:#8ad9ba">Importação assistida</div>
+    <h3>Menos digitação, mais conferência</h3>
+    <p>Notas digitais do Inter são lidas localmente no seu navegador. O PDF original não é enviado ao OneDrive nem armazenado no servidor; somente as operações que você conferir e confirmar serão sincronizadas.</p>
+    <div class="side-steps">
+     <div class="side-step"><span class="step-num">1</span><div><strong>Selecione o PDF</strong><span>Escolha a nota de corretagem baixada da corretora.</span></div></div>
+     <div class="side-step"><span class="step-num">2</span><div><strong>Confira operações e taxas</strong><span>O sistema mostra compras, vendas, valores e possíveis duplicidades.</span></div></div>
+     <div class="side-step"><span class="step-num">3</span><div><strong>Confirme a importação</strong><span>Somente o que você selecionar entra no histórico.</span></div></div>
+    </div>
+    <div style="position:relative;z-index:1;margin-top:17px"><button class="btn btn-dark" id="openPdf2">Importar nota de corretagem <span aria-hidden="true">↗</span></button></div>
+   </aside>
+  </div>
+  <div class="card table-card" style="margin-top:16px">
+   <div class="table-head">
+    <div><h3 class="card-title">Histórico de operações</h3><p class="card-sub">Movimentações históricas e novas operações sincronizadas.</p></div>
+    <div class="toolbar"><select id="filterYear" class="filter-select"><option value="all">Todos os anos</option></select><select id="filterTicker" class="filter-select"><option value="all">Todos os ativos</option></select><button class="btn btn-small" id="exportCsv">Exportar CSV</button></div>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>Data</th><th>Ativo</th><th>Operação</th><th class="num">Quantidade</th><th class="num">Preço unitário</th><th class="num">Taxas</th><th class="num">Custo / valor bruto</th><th>Origem</th><th></th></tr></thead><tbody id="historyBody"></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-reports">
+  <div class="heading-row">
+   <div><div class="eyebrow">Declaração patrimonial</div><h2>Relatórios para o IRPF</h2><p>O preço médio é acumulado desde a primeira compra, sem reiniciar a cada janeiro.</p></div>
+   <div class="toolbar"><label for="reportYear" style="font-size:10px;color:#6d8193;font-weight:750">Ano-base</label><select id="reportYear" class="filter-select"></select></div>
+  </div>
+  <div class="report-banner"><div><strong id="reportTitle">Posição em 31/12</strong><span id="reportSubtitle">Quantidade e custo histórico por ativo.</span></div><div class="toolbar"><span class="tag" id="reportStatus">Histórico calculado</span><button class="btn btn-small" id="closeYearBtn">Fechar exercício</button></div></div>
+  <div class="card">
+   <div class="report-kpis" id="reportKpis"></div>
+   <div class="table-wrap"><table><thead><tr><th>Ativo</th><th class="num">Quantidade em carteira</th><th class="num">Preço médio acumulado</th><th class="num">Custo de aquisição</th><th class="num">Compras no ano</th><th class="num">Vendas no ano</th></tr></thead><tbody id="reportBody"></tbody><tfoot id="reportFoot"></tfoot></table></div>
+   <p class="footnote" id="reportNote"></p>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <div class="card-head"><div><h3 class="card-title">Como ler este relatório</h3><p class="card-sub">Critério aplicado pelo protótipo.</p></div></div>
+   <p class="note" style="font-size:11px;margin-top:0">Para cada ticker, o sistema acumula o custo das compras e divide pela quantidade em carteira. Em uma venda parcial, reduz a quantidade e o custo pelo preço médio vigente antes da venda. O valor de mercado da ação não entra nesse cálculo. As compras antigas foram importadas conforme os totais da sua planilha; como a planilha não separava despesas antigas, não foram inventadas taxas retroativas.</p>
+   <p class="note" style="font-size:11px">Este é um controle auxiliar. Eventos como bonificações, desdobramentos, grupamentos, subscrições, amortizações, transferência de custódia e operações especiais exigem tratamento próprio e ainda não estão automatizados nesta versão.</p>
+   <div class="form-actions">
+    <button class="btn" id="exportReport">Exportar CSV (Excel BR)</button>
+    <button class="btn btn-primary" id="exportExcel">Exportar Excel (.xlsx)</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="view-calendar">
+  <div class="heading-row">
+   <div><div class="eyebrow">Proventos da carteira</div><h2>Calendário de pagamentos</h2><p>Meses previstos de pagamento de dividendos e JCP — não meses de anúncio.</p></div>
+   <span class="tag">Editável por você</span>
+  </div>
+  <div class="calendar-note"><strong>Importante:</strong> este calendário representa uma previsão pessoal, configurada por você. As empresas podem alterar os meses e as datas efetivas; ele não consulta nem confirma pagamentos anunciados.</div>
+  <div class="calendar-grid" id="calendarMonthGrid"></div>
+  <div class="card calendar-editor-card">
+   <div class="card-head"><div><h3 class="card-title">Editar meses de pagamento</h3><p class="card-sub">Marque ou desmarque os meses de cada ativo. A alteração será sincronizada com seu OneDrive.</p></div><span class="tag">Configuração simples</span></div>
+   <div id="calendarEditor" class="calendar-editor"></div>
+  </div>
+ </section>
+ <div class="footer">Aplicativo online · Seus dados são armazenados no seu OneDrive pessoal, na pasta exclusiva deste aplicativo.</div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+ <div class="modal">
+  <div class="modal-head"><div><h3 id="pdfTitle">Importar nota de corretagem</h3><p>Leitura local de PDF digital do Inter · o documento original não será enviado nem guardado na nuvem.</p></div><button class="close-btn" id="closePdf" aria-label="Fechar">✕</button></div>
+  <div class="modal-body">
+   <div class="upload-zone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6m-3 3 3-3 3 3"/></svg>
+    <strong>Selecione sua nota de corretagem</strong><span>Arquivo PDF digital, preferencialmente emitido pelo Inter.</span>
+    <input type="file" id="pdfFile" accept="application/pdf,.pdf" style="max-width:100%;font-size:10px">
+   </div>
+   <div id="importMessage" class="import-message">O PDF é processado na memória do navegador. O documento original não é enviado para a nuvem; após a extração, o arquivo temporário é liberado.</div>
+   <div id="importReview" class="hidden">
+    <div class="import-table"><table><thead><tr><th>Importar</th><th>Data do pregão</th><th>Ativo</th><th>Operação</th><th class="num">Quantidade</th><th class="num">Preço</th><th class="num">Taxas rateadas</th><th class="num">Total estimado</th><th>Status</th></tr></thead><tbody id="importRows"></tbody></table></div>
+    <p class="note" id="importFootnote"></p>
+   </div>
+   <div class="modal-actions"><button class="btn" id="cancelPdf">Fechar</button><button class="btn btn-primary" id="confirmImport" disabled>Confirmar operações selecionadas</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="auth-overlay" id="authGate">
+ <div class="auth-card">
+  <div class="brand-mark auth-logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6M4 18h16"/><path d="m7 14 4-4 3 2 5-6"/><path d="M16 6h3v3"/></svg></div>
+  <div class="eyebrow">Acesso privado</div>
+  <h2>Seu controle de ações, em qualquer dispositivo.</h2>
+  <p class="auth-lead">Entre com sua conta Microsoft. Sua carteira será lida e gravada na pasta exclusiva deste aplicativo no seu OneDrive pessoal.</p>
+  <button class="btn btn-primary auth-main-button" id="gateLogin">Entrar com Microsoft</button>
+  <div class="auth-error" id="authError"></div>
+  <div class="setup-panel hidden" id="localOnlyRecoveryPanel">
+   <div class="setup-title">Recuperar alterações locais</div>
+   <p id="localOnlyRecoverySummary">Há dados neste navegador que ainda não foram enviados ao OneDrive.</p>
+   <button class="btn btn-primary" id="createCloudFromLocalBtn">Preservar os dados locais no OneDrive</button>
+  </div>
+  <div class="setup-panel hidden" id="localRecoveryPanel">
+   <div class="setup-title">Há alterações locais ainda não sincronizadas</div>
+   <p id="localRecoverySummary">Compare o cache deste dispositivo com a versão do OneDrive e escolha qual manter.</p>
+   <button class="btn" id="useCloudRecoveryBtn">Usar a versão do OneDrive</button>
+   <button class="btn btn-primary" id="pushLocalRecoveryBtn">Manter o cache e enviar ao OneDrive</button>
+  </div>
+  <div class="setup-panel hidden" id="firstRunPanel">
+   <div class="setup-title">Primeiro acesso: carregar sua carteira inicial</div>
+   <p>Selecione o arquivo privado <strong>carteira_inicial_migracao.json</strong>, gerado a partir da sua planilha. Ele contém as 42 compras antigas e o calendário atual. O arquivo será enviado diretamente à sua pasta exclusiva do OneDrive depois da confirmação.</p>
+   <input type="file" id="seedFile" accept=".json,application/json">
+   <div id="seedPreview" class="seed-preview"></div>
+   <button class="btn btn-primary auth-main-button" id="importSeedBtn" disabled>Importar carteira para meu OneDrive</button>
+   <button class="btn" id="startBlankBtn">Começar com carteira vazia</button>
+  </div>
+  <div class="auth-foot"><span class="lock-dot"></span> O aplicativo não pede nem recebe sua senha Microsoft. A autorização ocorre diretamente com a Microsoft. PDFs são lidos no navegador e não são enviados à nuvem.</div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./config.js"></script>
+<script type="module" src="./src/main.js"></script>
+<script>
+ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA indisponível', err)));
+ }
+</script>
+</body>
+</html>
